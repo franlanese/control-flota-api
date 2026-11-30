@@ -119,6 +119,9 @@ module.exports = async (req, res) => {
                 .input('IdMovilReq', sql.Int, parseInt(body.id_movil_req, 10) || 0)
                 .input('ImportePactado', sql.Real, parseFloat(body.importe_pactado) || 0)
                 .input('NumeroUsuarioTelefonista', sql.Int, userId)
+                // Sin esto el SP graba CREA-EDITA AGENDADO con id_usuario NULL en EVENTOS_OPERADOR
+                // (Laravel lo pasaba: PedidoController.php:655).
+                .input('NroOperador', sql.Int, userId)
                 .input('Latitud', sql.Real, parseFloat(body.latitud) || 0)
                 .input('Longitud', sql.Real, parseFloat(body.longitud) || 0)
                 .input('Localidad', sql.VarChar(150), String(body.localidad || ''))

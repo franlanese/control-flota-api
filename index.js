@@ -157,6 +157,7 @@ montar('/api/mensajeria', authMiddleware, mensajeriaRoutes);
 // Rutas protegidas de Móvil Posible (qué móviles pasaron por un punto en una fecha y hora)
 montar('/api/movilposible', authMiddleware, require('./src/routes/movilposible'));
 
+//=================================================================/
 // CHEQUEO DE HEALTH (decisión 0011)
 // Readiness: 'ok' significa que el API responde Y que SQL Server contesta. El monitor que lo
 // consume alerta ante un 503 (no reinicia el proceso), así que una caída de la base avisa sin
@@ -206,6 +207,8 @@ const health = async (_req, res) => {
 // Pública (sin authMiddleware): un monitor no tiene token. También bajo /api/ para que sea
 // accesible a través de nginx si sólo reenvía /api/ al Node.
 app.get(['/health', '/api/health'], health);
+
+//=================================================================/
 
 // Manejador global de errores, equivalente a app/Exceptions/Handler.php de Laravel: registra el
 // error en EVENTOS_ERRORWEB (sólo si es de base de datos) y responde 500.

@@ -10,11 +10,17 @@ module.exports = async (req, res) => {
             return res.status(400).json({ success: false, error: 'La descripción es obligatoria' });
         }
 
+        // String(): si el body trae el teléfono como número, .trim() no existe.
+        const tel = String(telefono ?? '').trim();
+        if (!tel) {
+            return res.status(400).json({ success: false, error: 'El teléfono es obligatorio' });
+        }
+
         const pool = await poolPromise;
         await pool.request()
             .input('id_puesto', sql.Int, idPuesto)
             .input('descripcion', sql.VarChar(100), descripcion.trim())
-            .input('telefono', sql.VarChar(20), telefono || '')
+            .input('telefono', sql.VarChar(20), tel)
             .execute('CFR_Puestos_Update');
 
         res.json({ success: true });
