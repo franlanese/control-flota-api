@@ -34,6 +34,12 @@ module.exports = async (req, res) => {
             activar_url: env.CONF_ACTIVAR_URL || '',
             desactivar_url: env.CONF_DESACTIVAR_URL || '',
             estado_url: env.CONF_ESTADO_URL || '',
+            // WhatsApp por URL (docs/decisions/0022): las 4 rutas de arriba + VIP se arman como
+            // http://{wa_ip}:{wa_puerto}{ruta}. wa_modo: '0' Sin WhatsApp, '1' Endata, '2' Meta.
+            vip_url: env.CONF_VIP_URL || '',
+            wa_ip: env.CONF_WA_IP || '',
+            wa_puerto: env.CONF_WA_PUERTO || '',
+            wa_modo: ['1', '2'].includes(env.CONF_WA_MODO) ? env.CONF_WA_MODO : '0',
 
             choferviaja: env.CONF_CHOFERVIAJA || '0',
 

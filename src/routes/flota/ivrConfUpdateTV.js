@@ -6,9 +6,15 @@ module.exports = async (req, res) => {
         const body = req.body || {};
         const AikoOperador = body.AikoOperador;
 
+        // Laravel sólo mandaba 'ACTIVO' / 'INACTIVO' (checkbox). La columna es varchar(15):
+        // cualquier otro valor se rechaza en vez de dejar que el UPDATE falle por truncado.
+        if (AikoOperador !== 'ACTIVO' && AikoOperador !== 'INACTIVO') {
+            return res.status(400).json({ success: false, error: "AikoOperador debe ser 'ACTIVO' o 'INACTIVO'" });
+        }
+
         const pool = await poolPromise;
         await pool.request()
-            .input('AikoOperador', sql.VarChar(100), AikoOperador !== undefined ? String(AikoOperador) : null)
+            .input('AikoOperador', sql.VarChar(15), AikoOperador)
             .execute('dbo.CFR_IVRConf_UpdateTV_web');
 
         res.json({ success: true });

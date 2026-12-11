@@ -37,6 +37,12 @@ module.exports = async (req, res) => {
             CONF_ACTIVAR_URL: texto(b.activar_url),
             CONF_DESACTIVAR_URL: texto(b.desactivar_url),
             CONF_ESTADO_URL: texto(b.estado_url),
+            CONF_VIP_URL: texto(b.vip_url),
+            CONF_WA_IP: texto(b.wa_ip),
+            CONF_WA_PUERTO: texto(b.wa_puerto),
+            // '0' Sin WhatsApp, '1' Endata, '2' Meta. Variable nueva: CONF_WHATSAPP (0/1) queda
+            // como estaba para no chocar con la Configuración de Laravel (decisión 0022, D5).
+            CONF_WA_MODO: ['1', '2'].includes(texto(b.wa_modo)) ? texto(b.wa_modo) : '0',
 
             // choferviaja: '0'=EDT chofer, '1'=Viaja chofer, '2'=Viaja Rosario chofer.
             CONF_CHOFERVIAJA: texto(b.choferviaja) || '0',

@@ -13,7 +13,7 @@ router.put('/sonido-alarma', puedeEditar, require('./actualizarSonidoAlarma'));
 router.get('/zonas', puedeEditar, require('./zonasLista'));               // ✔️ ParametrosController@getTable
 router.put('/zonas/:cod_zona', puedeEditar, require('./zonaActualizar')); // ✔️ ParametrosController@update
 
-// Sin equivalente en Laravel: bases separadas de ZONAS en CFR_Bases (docs/decisions/0020).
+// Sin equivalente en Laravel: bases = ZONAS con cod_zona > 60 (docs/decisions/0020).
 router.get('/bases', puedeEditar, require('./basesLista'));
 router.put('/bases/:nro_base', puedeEditar, require('./baseActualizar'));
 

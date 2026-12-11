@@ -1,8 +1,8 @@
 const { poolPromise, sql } = require('../../../db');
 const { registrarErrorWeb } = require('../../utils/errorWeb');
 
-// Edita una base: CFR_Bases y su fila espejo de ZONAS (cod_zona = 60 + nro_base) en una sola
-// transacción dentro del SP (docs/decisions/0020, decisión 1). No hay alta ni baja (decisión 2).
+// Edita una base: las filas de ZONAS con cod_zona = 60 + nro_base (docs/decisions/0020).
+// No hay alta ni baja.
 
 // cod_zona es smallint: 60 + nro_base no puede pasar de 32767.
 const NRO_BASE_MAX = 32767 - 60;
@@ -49,13 +49,6 @@ module.exports = async (req, res) => {
         const resultado = ((result.recordset || [])[0] || {}).resultado;
         if (resultado === 'no_existe') {
             return res.status(404).json({ success: false, error: `La base ${nroBase} no existe` });
-        }
-        if (resultado === 'sin_zona') {
-            // Decisión 3: la fila espejo no se inventa; se carga a mano en las dos tablas.
-            return res.status(409).json({
-                success: false,
-                error: `La base ${nroBase} no tiene su fila en ZONAS (cod_zona ${nroBase + 60}), así que el despacho no la usa. Pedí a soporte que la cargue.`,
-            });
         }
 
         res.json({ success: true });
